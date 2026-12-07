@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft a booking offer | Stoke and Steam, Bright</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.private-tag { margin-left: auto; color: var(--muted); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.notice { margin: 1.75rem 0; padding: 1.25rem 1.25rem 0.5rem; background: var(--band); border-left: 4px solid var(--fir); border-radius: 2px; }
+.notice h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
+.notice ul { max-width: none; }
+.steps { max-width: 40rem; padding-left: 1.2rem; margin: 0 0 1.1rem; }
+.steps li::marker { color: var(--fir); font-weight: 600; }
+.enquiry { max-width: 40rem; }
+.enquiry fieldset { margin: 0 0 1.5rem; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 2px; }
+.enquiry legend { padding: 0 0.5rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.field { margin-bottom: 1rem; min-width: 0; }
+.field label { display: block; margin-bottom: 0.3rem; font-size: 0.95rem; font-weight: 600; }
+.opt { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+.enquiry input[type="text"], .enquiry input[type="email"], .enquiry input[type="tel"], .enquiry input[type="date"], .enquiry select, .enquiry textarea {
+  width: 100%; min-height: 2.9rem; padding: 0.6rem 0.75rem; font: inherit; color: var(--text);
+  background: var(--bg); border: 1px solid var(--sage); border-radius: 2px;
+}
+.enquiry textarea { resize: vertical; }
+.enquiry input:focus-visible, .enquiry select:focus-visible, .enquiry textarea:focus-visible, .enquiry button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.row { display: grid; gap: 0 1rem; grid-template-columns: 1fr; }
+.row.three { grid-template-columns: repeat(3, 1fr); }
+.hint { color: var(--muted); font-size: 0.9rem; }
+.agree { margin: 0 0 1.5rem; }
+.agree label { display: flex; gap: 0.7rem; align-items: flex-start; margin-bottom: 0.8rem; }
+.agree input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.25rem; accent-color: var(--fir); }
+.enquiry button.cta { border: 0; cursor: pointer; font-family: inherit; }
+.hp { position: absolute; left: -999rem; }
+@media (min-width: 40rem) { .row { grid-template-columns: 1fr 1fr; } }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.cta.alt { background: transparent; color: var(--fir-deep); border: 1px solid var(--fir) !important; }
+.totals { font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html" aria-label="Stoke and Steam, home">Stoke &amp; Steam</a>
+    <span class="private-tag">Owner only</span>
+  </div>
+</header>
+<main id="main" class="wrap">
+<h1>Draft a booking offer</h1>
+<p class="lead">Check the details, add the rate, then open the draft. Nothing is sent until you press send in your mail.</p>
+<form class="enquiry" id="f" onsubmit="return false">
+  <fieldset>
+    <legend>Guest and stay</legend>
+    <div class="row">
+      <div class="field"><label for="name">Guest name</label><input id="name" type="text"></div>
+      <div class="field"><label for="email">Guest email</label><input id="email" type="email"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="arrive">Arrive</label><input id="arrive" type="date"></div>
+      <div class="field"><label for="depart">Depart</label><input id="depart" type="date"></div>
+    </div>
+    <div class="row three">
+      <div class="field"><label for="adults">Adults</label><input id="adults" type="text" inputmode="numeric"></div>
+      <div class="field"><label for="children">Children</label><input id="children" type="text" inputmode="numeric"></div>
+      <div class="field"><label for="dogs">Dogs</label><input id="dogs" type="text" inputmode="numeric"></div>
+    </div>
+    <div class="field"><label for="beds">Bedrooms open</label><select id="beds"><option>2</option><option>3</option></select></div>
+  </fieldset>
+  <fieldset>
+    <legend>Rate</legend>
+    <div class="row three">
+      <div class="field"><label for="rate">Nightly rate $</label><input id="rate" type="text" inputmode="decimal"></div>
+      <div class="field"><label for="clean">Cleaning and linen $</label><input id="clean" type="text" inputmode="decimal" data-keep></div>
+      <div class="field"><label for="dogfee">Dog fee $</label><input id="dogfee" type="text" inputmode="decimal" data-keep></div>
+    </div>
+    <div class="row three">
+      <div class="field"><label for="deppct">Deposit %</label><input id="deppct" type="text" inputmode="decimal" value="10" data-keep></div>
+      <div class="field"><label for="bond">Bond $</label><input id="bond" type="text" inputmode="decimal" data-keep></div>
+      <div class="field"><label for="noise">Quiet after</label><input id="noise" type="text" value="10pm" data-keep></div>
+    </div>
+    <p class="hint">Leave cleaning, dog fee or bond blank to drop that line. With deposit at 0 or 100 the full amount is due in one payment.</p>
+    <div class="row three">
+      <div class="field"><label for="expires">Offer holds until</label><input id="expires" type="date"></div>
+      <div class="field"><label for="depdue">Deposit due</label><input id="depdue" type="date"></div>
+      <div class="field"><label for="baldue">Balance due</label><input id="baldue" type="date"></div>
+    </div>
+    <div class="field"><label for="access">Access details sent (days before arrival)</label><input id="access" type="text" inputmode="numeric" value="3" data-keep></div>
+  </fieldset>
+  <fieldset>
+    <legend>Bank details</legend>
+    <div class="row three">
+      <div class="field"><label for="bname">Account name</label><input id="bname" type="text" data-keep autocomplete="off"></div>
+      <div class="field"><label for="bsb">BSB</label><input id="bsb" type="text" inputmode="numeric" data-keep autocomplete="off"></div>
+      <div class="field"><label for="acct">Account</label><input id="acct" type="text" inputmode="numeric" data-keep autocomplete="off"></div>
+    </div>
+    <p class="hint">Remembered on this device only, along with your usual fees. Nothing on this page is uploaded anywhere.</p>
+  </fieldset>
+  <p class="totals" id="totals" aria-live="polite"></p>
+  <p class="actions">
+    <a class="cta" id="gmail" target="_blank" rel="noopener">Open draft in Gmail</a>
+    <a class="cta alt" id="mailto">Open in mail app</a>
+    <button class="cta alt" type="button" id="copy">Copy text</button>
+  </p>
+  <p class="note">Before you send: check the dates are free and get them blocked as an owner stay.</p>
+  <div class="field"><label for="out">Preview</label><textarea id="out" rows="24" readonly></textarea></div>
+</form>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var KEEP = 'ss-offer-defaults';
+  var p = new URLSearchParams(location.hash.slice(1));
+  ['name', 'email', 'arrive', 'depart', 'adults', 'children', 'dogs'].forEach(function (k) { if (p.get(k)) $(k).value = p.get(k); });
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEEP) || '{}');
+    document.querySelectorAll('[data-keep]').forEach(function (el) { if (saved[el.id] != null) el.value = saved[el.id]; });
+  } catch (e) {}
+  function d(s) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+  function iso(x) { return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
+  function add(x, n) { var y = new Date(x); y.setDate(y.getDate() + n); return y; }
+  function nice(s) { var x = d(s); return x ? x.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).replace(',', '') : '[date]'; }
+  function n(id) { var v = parseFloat(($(id).value || '').replace(/[$,\s]/g, '')); return isNaN(v) ? 0 : v; }
+  function money(v) { return '$' + (Math.round(v * 100) / 100).toLocaleString('en-AU', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var people = n('adults') + n('children');
+  $('beds').value = people > 4 ? '3' : '2';
+  $('expires').value = iso(add(today, 3));
+  $('depdue').value = iso(add(today, 4));
+  var a0 = d($('arrive').value);
+  if (a0) { var b = add(a0, -14), min = add(today, 4); $('baldue').value = iso(b < min ? min : b); }
+
+  function build() {
+    var a = d($('arrive').value), z = d($('depart').value);
+    var nights = a && z ? Math.round((z - a) / 864e5) : 0;
+    var rate = n('rate'), clean = n('clean'), dogs = n('dogs'), dogfee = dogs ? n('dogfee') : 0, bond = n('bond');
+    var stay = rate * nights, total = stay + clean + dogfee;
+    var pct = n('deppct'), split = pct > 0 && pct < 100;
+    var dep = split ? Math.round(total * pct) / 100 : total;
+    var guests = n('adults') + n('children');
+    var first = ($('name').value.trim().split(/\s+/)[0]) || '[first name]';
+    var L = [];
+    L.push('Hi ' + first, '', "Thanks for the request. The house is free on your dates and I'd love to have you there. The details and terms are below.", '',
+      'To accept, reply to this email with "I accept". To decline, reply "decline" or just let me know. This offer holds the dates until ' + nice($('expires').value) + ', after that they may go back on the public calendar.', '',
+      'YOUR BOOKING', '',
+      'Guest: ' + ($('name').value.trim() || '[full name]'),
+      'Arrive: ' + nice($('arrive').value) + ', from 3pm',
+      'Depart: ' + nice($('depart').value) + ', by 10am',
+      'Nights: ' + (nights > 0 ? nights : '[number]'),
+      'Guests: ' + n('adults') + (n('adults') === 1 ? ' adult' : ' adults') + (n('children') ? ', ' + n('children') + (n('children') === 1 ? ' child' : ' children') : ''),
+      'Dogs: ' + (dogs || 'none'),
+      'Bedrooms open: ' + $('beds').value, '', 'RATE', '',
+      'Nightly rate: ' + (rate ? money(rate) : '$[rate]') + ' x ' + (nights > 0 ? nights : '[nights]') + (nights === 1 ? ' night' : ' nights') + ' = ' + (rate && nights > 0 ? money(stay) : '$[amount]'));
+    if (clean) L.push('Cleaning and linen: ' + money(clean));
+    if (dogfee) L.push('Dog fee: ' + money(dogfee));
+    L.push('Total: ' + (rate && nights > 0 ? money(total) : '$[total]'), '');
+    var known = rate && nights > 0;
+    if (split) {
+      L.push('Deposit: ' + (known ? money(dep) : '$[amount]') + ' (' + pct + '% of the total) due by ' + nice($('depdue').value));
+      L.push('Balance: ' + (known ? money(total - dep) : '$[amount]') + ' due by ' + nice($('baldue').value));
+    } else {
+      L.push('Payment: ' + (known ? money(total) : '$[total]') + ' in full, due by ' + nice($('depdue').value));
+    }
+    if (bond) L.push('Bond: ' + money(bond) + ", refunded within 7 days of departure if there's no damage or extra cleaning");
+    var sur = $('name').value.trim().split(/\s+/).pop() || '[surname]';
+    L.push('', 'Pay by bank transfer to:', 'Account name: ' + ($('bname').value.trim() || '[name]'), 'BSB: ' + ($('bsb').value.trim() || '[BSB]'),
+      'Account: ' + ($('acct').value.trim() || '[number]'), 'Reference: ' + sur + (a ? ' ' + a.getDate() + ' ' + a.toLocaleDateString('en-AU', { month: 'short' }) : ''), '', 'TERMS', '');
+    var pay = split ? 'the deposit is received. If the deposit isn\'t received by the due date the dates may be released.' : 'payment is received. If payment isn\'t received by the due date the dates may be released.';
+    var T = [
+      'Confirmation. The booking is confirmed when you accept by email and ' + pay,
+      "Private booking. This is a private arrangement between you and me as the owner. Alpine Valley Getaways (AVG) manages the house for public guests and is not involved in this booking. Please don't contact AVG about it at any stage. Contact me for everything, including any problem during your stay.",
+      "Cancellation by you. Cancel by email. 30 days or more before arrival, the deposit is refunded. Between 14 and 30 days, what you've paid moves to new dates we agree on. Inside 14 days, payments are kept unless the dates are re-booked, in which case I'll refund what I recover.",
+      "Cancellation by me. If the house becomes unavailable or unfit to stay in, I'll refund everything you've paid for the nights affected. That is the limit of what I owe you.",
+      'Guests. No more than ' + (guests || '[number]') + ' people stay overnight, and never more than six. Tell me at least 5 days ahead if numbers change. No parties or events.',
+      'Check-in and check-out. Check-in is from 3pm and check-out is by 10am, unless we agree otherwise in writing. Access details come by email ' + ($('access').value.trim() || '[number]') + ' days before arrival.',
+      'Care of the house. Leave the house, yard and furniture as you found them. Tell me straight away about anything damaged or not working, including on arrival. You agree to pay for damage, missing items and cleaning beyond a normal clean.',
+      dogs ? "Dogs. Only the dogs listed above, two at most (Alpine Shire rule). Dogs are not left inside alone, stay off beds, furniture and carpet, aren't washed in the bath or shower, and you clean up after them in the yard. The yard is fenced but I can't guarantee it will hold your dog." : 'Dogs. No dogs on this booking. Ask me first if that changes.',
+      'Fires and sauna. Follow the instructions at the house for the sauna, the two wood fires, the fire pit and the chiminea. No outdoor fires on total fire ban days. Children are supervised around the sauna and fires at all times.',
+      'Smoking. No smoking or vaping inside the house, garage lounge, glasshouse or sauna.',
+      'Neighbours. Keep noise down, particularly after ' + ($('noise').value.trim() || '10pm') + '.',
+      'Cameras. There are three exterior cameras. None covers guest areas inside the house.',
+      "Bushfire and weather. If a natural disaster or an official warning stops you travelling to or staying safely in Bright, I'll refund the nights affected or move your dates. There are no refunds for other weather, including rain, heat or a lack of snow.",
+      'Your responsibility. You and your guests stay at your own risk and are responsible for your own belongings, vehicles and bikes. The house is next to state forest, so expect wildlife, insects and the odd snake.',
+      "Lost property. I'll try to return anything left behind at your cost.",
+      "Your details. I use your details only for this booking and don't pass them on."
+    ];
+    T.forEach(function (t, i) { L.push((i + 1) + '. ' + t, ''); });
+    L.push('By replying "I accept" you agree to these terms for yourself and everyone in your group.', '', 'Cheers', 'Matt', '', 'Matt Lawrence',
+      'Owner, Stoke and Steam, 112 Delany Ave, Bright VIC 3741', 'delaneyavebright@gmail.com');
+    var body = L.join('\n');
+    var subj = 'Stoke and Steam booking offer, ' + nice($('arrive').value) + ' to ' + nice($('depart').value);
+    var to = $('email').value.trim();
+    $('out').value = body;
+    $('gmail').href = 'https://mail.google.com/mail/?authuser=delaneyavebright@gmail.com&view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    $('mailto').href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    $('totals').textContent = known ? nights + (nights === 1 ? ' night' : ' nights') + ' · total ' + money(total) + (split ? ' · deposit ' + money(dep) + ' · balance ' + money(total - dep) : '') : 'Add the nightly rate to see the total.';
+    try {
+      var keep = {};
+      document.querySelectorAll('[data-keep]').forEach(function (el) { keep[el.id] = el.value; });
+      localStorage.setItem(KEEP, JSON.stringify(keep));
+    } catch (e) {}
+  }
+  $('f').addEventListener('input', build);
+  $('copy').addEventListener('click', function () { navigator.clipboard.writeText($('out').value).then(function () { $('copy').textContent = 'Copied'; }); });
+  build();
+})();
+</script>
+</body>
+</html>

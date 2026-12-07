@@ -37,6 +37,9 @@
 .enquiry button.cta { border: 0; cursor: pointer; font-family: inherit; }
 .hp { position: absolute; left: -999rem; }
 @media (min-width: 40rem) { .row { grid-template-columns: 1fr 1fr; } }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.cta.alt { background: transparent; color: var(--fir-deep); border: 1px solid var(--fir) !important; }
+.totals { font-weight: 600; }
 </style>
 </head>
 <body>
@@ -164,5 +167,17 @@
     </div>
   </div>
 </footer>
+<script>
+// Adds a link to the request email that opens the owner's offer drafter with these details filled in.
+document.querySelector('form.enquiry').addEventListener('submit', function () {
+  var f = this, q = new URLSearchParams();
+  [['name', 'Name'], ['email', 'email'], ['arrive', 'Arrival'], ['depart', 'Departure'], ['adults', 'Adults'], ['children', 'Children'], ['dogs', 'Dogs']]
+    .forEach(function (k) { q.set(k[0], f.elements[k[1]].value); });
+  var i = f.querySelector('input[name="Draft the offer (Matt only)"]') || document.createElement('input');
+  i.type = 'hidden'; i.name = 'Draft the offer (Matt only)';
+  i.value = 'https://www.stokeandsteam.com.au/stay-2c1ffabdfd/reply.html#' + q.toString();
+  f.appendChild(i);
+});
+</script>
 </body>
 </html>
