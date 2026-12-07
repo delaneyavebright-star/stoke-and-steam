@@ -40,6 +40,7 @@
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .cta.alt { background: transparent; color: var(--fir-deep); border: 1px solid var(--fir) !important; }
 .totals { font-weight: 600; }
+.cta[disabled] { opacity: 0.45; cursor: not-allowed; }
 </style>
 </head>
 <body>
@@ -104,15 +105,17 @@
     <a class="cta" id="gmail" target="_blank" rel="noopener">Open draft in Gmail</a>
     <a class="cta alt" id="mailto">Open in mail app</a>
     <button class="cta alt" type="button" id="copy">Copy text</button>
+    <button class="cta alt" type="button" id="ledger">Copy to ledger</button>
   </p>
   <p class="note">Before you send: check the dates are free and get them blocked as an owner stay.</p>
+  <p class="note">Copy to ledger copies this offer's agreed total for the accountant's ledger. Paste it to Claude, or run the ledger's paste command on the Mac.</p>
   <div class="field"><label for="out">Preview</label><textarea id="out" rows="24" readonly></textarea></div>
 </form>
 </main>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var KEEP = 'ss-offer-defaults';
+  var KEEP = 'ss-offer-defaults', ledgerText = '';
   var p = new URLSearchParams(location.hash.slice(1));
   ['name', 'email', 'arrive', 'depart', 'adults', 'children', 'dogs'].forEach(function (k) { if (p.get(k)) $(k).value = p.get(k); });
   try {
@@ -193,6 +196,16 @@
     var body = L.join('\n');
     var subj = 'Stoke and Steam booking offer, ' + nice($('arrive').value) + ' to ' + nice($('depart').value);
     var to = $('email').value.trim();
+    var slug = function (s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
+    var ref = 'OB-' + ($('arrive').value || '').replace(/-/g, '') + '-' + slug($('name').value.trim().split(/\s+/).pop() || '');
+    var parts = [nights + (nights === 1 ? ' night' : ' nights') + ' x ' + money(rate)];
+    if (clean) parts.push('cleaning ' + money(clean));
+    if (dogfee) parts.push('dog fee ' + money(dogfee));
+    if (bond) parts.push('bond ' + money(bond) + ' (not in total)');
+    var stamp = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
+    ledgerText = known ? 'booking,' + ref + ',agreed_total,' + (Math.round(total * 100) / 100) + ',\n' +
+      'booking,' + ref + ',note,"Offer ' + stamp + ': ' + parts.join('; ').replace(/"/g, '') + '",\n' : '';
+    $('ledger').disabled = !known;
     $('out').value = body;
     $('gmail').href = 'https://mail.google.com/mail/?authuser=delaneyavebright@gmail.com&view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
     $('mailto').href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
@@ -205,6 +218,7 @@
   }
   $('f').addEventListener('input', build);
   $('copy').addEventListener('click', function () { navigator.clipboard.writeText($('out').value).then(function () { $('copy').textContent = 'Copied'; }); });
+  $('ledger').addEventListener('click', function () { if (ledgerText) navigator.clipboard.writeText(ledgerText).then(function () { $('ledger').textContent = 'Copied for ledger'; }); });
   build();
 })();
 </script>
